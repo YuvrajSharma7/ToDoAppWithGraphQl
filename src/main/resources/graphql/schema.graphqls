@@ -1,0 +1,28 @@
+scalar LocalDate
+scalar LocalDateTime
+
+type Todo{
+    id:ID
+    title:String
+    markAsComplete:Boolean
+    completionDate:LocalDate
+    items:[TodoItem]
+}
+
+type TodoItem{
+    id:ID
+    notes:String
+    dueDate:LocalDate
+    markAsComplete:Boolean
+    completionDate:LocalDate
+    createdAt:LocalDateTime
+    updatedAt:LocalDateTime
+}
+
+schema{
+    query:Query
+}
+
+type Query{
+    getAllTodo:[Todo]
+}
